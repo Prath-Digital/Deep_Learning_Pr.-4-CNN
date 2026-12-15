@@ -5,7 +5,7 @@
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![TensorFlow 2.21](https://img.shields.io/badge/TensorFlow-2.21.0-orange.svg)](https://www.tensorflow.org/)
 [![Keras 3](https://img.shields.io/badge/Keras-3.15-red.svg)](https://keras.io/)
-[![Dataset: CIFAR-10](https://img.shields.io/badge/Dataset-CIFAR--10%20(60K)-teal.svg)](https://www.cs.toronto.edu/~kriz/cifar.html)
+[![Dataset: CIFAR-10](<https://img.shields.io/badge/Dataset-CIFAR--10%20(60K)-teal.svg>)](https://www.cs.toronto.edu/~kriz/cifar.html)
 [![Transfer Learning: MobileNetV2](https://img.shields.io/badge/Transfer%20Learning-MobileNetV2-purple.svg)](https://keras.io/api/applications/mobilenet/)
 [![Status: Complete](https://img.shields.io/badge/Status-100%25%20Complete-brightgreen.svg)]()
 
@@ -37,15 +37,15 @@ This repository delivers all **six task groups (Tasks A1–A6)** inside a single
 
 ## 📊 Dataset Reference & Specifications
 
-| Attribute | Specification |
-| :--- | :--- |
-| **Dataset** | **CIFAR-10** (Canadian Institute For Advanced Research) |
-| **Source** | Built-in via `tensorflow.keras.datasets.cifar10.load_data()` ([cs.toronto.edu/~kriz/cifar.html](https://www.cs.toronto.edu/~kriz/cifar.html)) |
-| **Split Size** | `50,000` training images (`5,000`/class) · `10,000` test images (`1,000`/class) · `90/10` train/val split (`45,000` / `5,000`) |
-| **Image Shape** | `(32, 32, 3)` RGB (`uint8` `[0, 255]` → normalised `float32` `[0.0, 1.0]`; resized to `(96, 96, 3)` for `MobileNetV2`) |
-| **Classes (`10`)** | `0=Airplane` · `1=Automobile` · `2=Bird` · `3=Cat` · `4=Deer` · `5=Dog` · `6=Frog` · `7=Horse` · `8=Ship` · `9=Truck` |
-| **Target Encoding** | One-hot encoded via `keras.utils.to_categorical(y, 10)` → `(50000, 10)` and `(10000, 10)` |
-| **Baselines** | Random Guess: `10.0%` · Simple MLP: `~55%` · Well-Built / Fine-Tuned CNN: `80–88%` (`85.59%` achieved) |
+| Attribute           | Specification                                                                                                                                 |
+| :------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Dataset**         | **CIFAR-10** (Canadian Institute For Advanced Research)                                                                                       |
+| **Source**          | Built-in via `tensorflow.keras.datasets.cifar10.load_data()` ([cs.toronto.edu/~kriz/cifar.html](https://www.cs.toronto.edu/~kriz/cifar.html)) |
+| **Split Size**      | `50,000` training images (`5,000`/class) · `10,000` test images (`1,000`/class) · `90/10` train/val split (`45,000` / `5,000`)                |
+| **Image Shape**     | `(32, 32, 3)` RGB (`uint8` `[0, 255]` → normalised `float32` `[0.0, 1.0]`; resized to `(96, 96, 3)` for `MobileNetV2`)                        |
+| **Classes (`10`)**  | `0=Airplane` · `1=Automobile` · `2=Bird` · `3=Cat` · `4=Deer` · `5=Dog` · `6=Frog` · `7=Horse` · `8=Ship` · `9=Truck`                         |
+| **Target Encoding** | One-hot encoded via `keras.utils.to_categorical(y, 10)` → `(50000, 10)` and `(10000, 10)`                                                     |
+| **Baselines**       | Random Guess: `10.0%` · Simple MLP: `~55%` · Well-Built / Fine-Tuned CNN: `80–88%` (`85.59%` achieved)                                        |
 
 ---
 
@@ -77,74 +77,74 @@ This repository delivers all **six task groups (Tasks A1–A6)** inside a single
 
 ### Task A1: CIFAR-10 Class Exploration & Pixel Normalisation
 
-|                    5 Samples per Class Across All 10 Categories (`5×10`)                     |                  Pixel Intensity Distribution Before vs. After `[0, 1]` Normalisation                   |
-| :------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: |
-|                  ![CIFAR-10 5x10 Samples](plots/a1_cifar10_samples.png)                  |                    ![Pixel Intensity Distribution](plots/a1_pixel_distribution.png)                     |
+|                      5 Samples per Class Across All 10 Categories (`5×10`)                       |            Pixel Intensity Distribution Before vs. After `[0, 1]` Normalisation             |
+| :----------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: |
+|                      ![CIFAR-10 5x10 Samples](plots/a1_cifar10_samples.png)                      |              ![Pixel Intensity Distribution](plots/a1_pixel_distribution.png)               |
 | _Figure 1: `50` CIFAR-10 samples highlighting visually similar pairs (`Cat/Dog`, `Auto/Truck`)._ | _Figure 2: Uniform `uint8 [0, 255]` distribution rescaled cleanly to `float32 [0.0, 1.0]`._ |
 
 ---
 
 ### Task A2 & A3: Convolution Mechanics, Feature Maps & Pooling
 
-|              Manual `3×3` Edge Convolution (`scipy.signal.convolve2d`)              |                 `SAME` Zero-Padding Border (`32×32 → 34×34`)                 |
-| :---------------------------------------------------------------------------------: | :--------------------------------------------------------------------------: |
-|              ![Manual 2D Convolution](plots/a2_manual_convolution.png)              |          ![Padding Valid vs Same](plots/a2_padding_valid_vs_same.png)          |
+|              Manual `3×3` Edge Convolution (`scipy.signal.convolve2d`)               |                      `SAME` Zero-Padding Border (`32×32 → 34×34`)                      |
+| :----------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: |
+|              ![Manual 2D Convolution](plots/a2_manual_convolution.png)               |              ![Padding Valid vs Same](plots/a2_padding_valid_vs_same.png)              |
 | _Figure 3: Greyscale Frog (`32×32`) convolved with Laplacian edge kernel (`30×30`)._ | _Figure 4: `1`-pixel zero-padded border preserving spatial dimensions in `SAME` mode._ |
 
-|                   16 Feature Maps from Single `Conv2D` (`4×4` Grid)                   |               `MaxPooling2D` vs. `AveragePooling2D` (`32×32 → 16×16`)               |
-| :-----------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------: |
-|                 ![16 Feature Maps](plots/a2_feature_maps_16.png)                  |             ![Pooling Comparison](plots/a3_pooling_comparison.png)              |
+|                  16 Feature Maps from Single `Conv2D` (`4×4` Grid)                  |                `MaxPooling2D` vs. `AveragePooling2D` (`32×32 → 16×16`)                 |
+| :---------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: |
+|                  ![16 Feature Maps](plots/a2_feature_maps_16.png)                   |                 ![Pooling Comparison](plots/a3_pooling_comparison.png)                 |
 | _Figure 5: Spatial activation maps produced by `16` `3×3` filters on `X_train[0]`._ | _Figure 6: `MaxPooling2D` retains sharp peak activations; `AveragePooling2D` smooths._ |
 
 ---
 
 ### Task A4: Custom CNN Training Curves, Confusion Matrix & Error Analysis
 
-|                  Training Curves with `EarlyStopping` & `ReduceLROnPlateau`                   |                       `10×10` Test Set Confusion Matrix (`74.23%` Acc)                       |
-| :-------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------: |
-|                 ![CNN Training Curves](plots/a4_cnn_training_curves.png)                  |                   ![CNN Confusion Matrix](plots/a4_confusion_matrix.png)                    |
+|                Training Curves with `EarlyStopping` & `ReduceLROnPlateau`                 |                       `10×10` Test Set Confusion Matrix (`74.23%` Acc)                       |
+| :---------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------: |
+|                 ![CNN Training Curves](plots/a4_cnn_training_curves.png)                  |                    ![CNN Confusion Matrix](plots/a4_confusion_matrix.png)                    |
 | _Figure 7: Stopped at Epoch `21` (best restored: `11`); LR halved at Epochs `16` & `21`._ | _Figure 8: Top confused pairs: `Cat↔Dog` (`373`), `Bird↔Deer` (`172`), `Dog↔Horse` (`146`)._ |
 
-|                     10 Misclassified CIFAR-10 Test Images (`2×5` Grid)                     |
-| :----------------------------------------------------------------------------------------: |
-|              ![Misclassified Samples](plots/a4_misclassified_samples.png)              |
+|                     10 Misclassified CIFAR-10 Test Images (`2×5` Grid)                      |
+| :-----------------------------------------------------------------------------------------: |
+|                ![Misclassified Samples](plots/a4_misclassified_samples.png)                 |
 | _Figure 9: Visually ambiguous low-resolution (`32×32`) predictions with confidence scores._ |
 
 ---
 
 ### Task A5: Data Augmentation & Overfitting Reduction
 
-|                9 Random Transformations (`ImageDataGenerator`)                 |               4-Line Comparison: No Augmentation vs. `ImageDataGenerator`                |
-| :----------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------: |
-|             ![Augmentation Grid](plots/a5_augmentation_samples.png)             |              ![Aug vs No-Aug Curves](plots/a5_aug_vs_noaug_curves.png)               |
+|                 9 Random Transformations (`ImageDataGenerator`)                 |                4-Line Comparison: No Augmentation vs. `ImageDataGenerator`                 |
+| :-----------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------: |
+|             ![Augmentation Grid](plots/a5_augmentation_samples.png)             |                 ![Aug vs No-Aug Curves](plots/a5_aug_vs_noaug_curves.png)                  |
 | _Figure 10: Rotation (`±15°`), shifts (`10%`), horizontal flip & zoom (`10%`)._ | _Figure 11: Augmentation narrows train–val gap and lifts test accuracy `74.23% → 84.27%`._ |
 
 ---
 
 ### Task A6: MobileNetV2 Transfer Learning, 6-Model Benchmark & Residual Block
 
-|                 `MobileNetV2` Feature Extraction → Fine-Tuning History (`30` Epochs)                 |                 Full 6-Model CIFAR-10 Test Accuracy Progression                  |
-| :--------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------: |
-|                ![MobileNetV2 FE to FT](plots/a6_mobilenetv2_fe_ft_curves.png)                 |            ![6-Model Comparison](plots/a6_6model_comparison.png)             |
+|                 `MobileNetV2` Feature Extraction → Fine-Tuning History (`30` Epochs)                  |                          Full 6-Model CIFAR-10 Test Accuracy Progression                           |
+| :---------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------: |
+|                    ![MobileNetV2 FE to FT](plots/a6_mobilenetv2_fe_ft_curves.png)                     |                       ![6-Model Comparison](plots/a6_6model_comparison.png)                        |
 | _Figure 12: Vertical green line at Epoch `20` marks top-30 layer unfreezing at `lr=1e-5` (`85.59%`)._ | _Figure 13: Empirical progression from LeNet-5 (`51.71%`) to Fine-Tuned `MobileNetV2` (`85.59%`)._ |
 
-|                       Non-Linear Residual Connection Block (Keras Functional API)                       |
-| :-----------------------------------------------------------------------------------------------------: |
-|                      ![Residual Block Diagram](plots/a6_residual_block_diagram.png)                      |
+|                     Non-Linear Residual Connection Block (Keras Functional API)                      |
+| :--------------------------------------------------------------------------------------------------: |
+|                    ![Residual Block Diagram](plots/a6_residual_block_diagram.png)                    |
 | _Figure 14: Dual `3×3` conv path summed with a `1×1` projection shortcut to preserve gradient flow._ |
 
 ---
 
 ## 🏆 Full 6-Model Quantitative Results Matrix
 
-| # | Model | Architecture | Augmentation | Transfer Learning | Test Accuracy | Parameters | Saved Checkpoint |
-| :-: | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| 1 | **LeNet-5 (Task A3.3)** | `Conv(6,5×5)-AvgPool-Conv(16,5×5)-AvgPool-Dense(120,84,10)` | None | None | `51.71%` | `62,006` | [`lenet5_cifar10.h5`](models/lenet5_cifar10.h5) |
-| 2 | **CNN Scratch No Aug (Task A4)** | VGG-style 5-Conv + `GAP` + `Dense(256, 10)` | None | None | `74.23%` | `175,018` | [`cnn_scratch_no_aug.h5`](models/cnn_scratch_no_aug.h5) |
-| 3 | **CNN + Keras Aug Layers (Task A5.4)** | Keras Aug + VGG-style 5-Conv + `GAP` + `Dense(256, 10)` | Keras Preprocessing Layers | None | `78.64%` | `175,018` | [`cnn_keras_aug_layers.h5`](models/cnn_keras_aug_layers.h5) |
-| 4 | **CNN Scratch + Aug (Task A5.3)** | VGG-style 5-Conv + `GAP` + `Dense(256, 10)` | `ImageDataGenerator` | None | `84.27%` | `175,018` | [`cnn_scratch_aug.h5`](models/cnn_scratch_aug.h5) |
-| 5 | **MobileNetV2 Feature Extraction (Task A6.3)** | `MobileNetV2` (Frozen) + `GAP` + `Dense(128, 10)` | None (`96×96` Resize) | Feature Extraction | `84.74%` | `2,423,242` (`165,258` trainable) | [`mobilenetv2_feature_extraction.h5`](models/mobilenetv2_feature_extraction.h5) |
-| 6 | **MobileNetV2 Fine-Tuned (Task A6.4)** | `MobileNetV2` (Top-30 Unfrozen) + `GAP` + `Dense(128, 10)` | None (`96×96` Resize) | Fine-Tuning (`lr=1e-5`) | **`85.59%`** | `2,423,242` (`1,691,658` trainable) | [`mobilenetv2_finetuned.h5`](models/mobilenetv2_finetuned.h5) |
+|  #  | Model                                          | Architecture                                                | Augmentation               | Transfer Learning       | Test Accuracy |             Parameters              | Saved Checkpoint                                                                |
+| :-: | :--------------------------------------------- | :---------------------------------------------------------- | :------------------------- | :---------------------- | :-----------: | :---------------------------------: | :------------------------------------------------------------------------------ |
+|  1  | **LeNet-5 (Task A3.3)**                        | `Conv(6,5×5)-AvgPool-Conv(16,5×5)-AvgPool-Dense(120,84,10)` | None                       | None                    |   `51.71%`    |              `62,006`               | [`lenet5_cifar10.h5`](models/lenet5_cifar10.h5)                                 |
+|  2  | **CNN Scratch No Aug (Task A4)**               | VGG-style 5-Conv + `GAP` + `Dense(256, 10)`                 | None                       | None                    |   `74.23%`    |              `175,018`              | [`cnn_scratch_no_aug.h5`](models/cnn_scratch_no_aug.h5)                         |
+|  3  | **CNN + Keras Aug Layers (Task A5.4)**         | Keras Aug + VGG-style 5-Conv + `GAP` + `Dense(256, 10)`     | Keras Preprocessing Layers | None                    |   `78.64%`    |              `175,018`              | [`cnn_keras_aug_layers.h5`](models/cnn_keras_aug_layers.h5)                     |
+|  4  | **CNN Scratch + Aug (Task A5.3)**              | VGG-style 5-Conv + `GAP` + `Dense(256, 10)`                 | `ImageDataGenerator`       | None                    |   `84.27%`    |              `175,018`              | [`cnn_scratch_aug.h5`](models/cnn_scratch_aug.h5)                               |
+|  5  | **MobileNetV2 Feature Extraction (Task A6.3)** | `MobileNetV2` (Frozen) + `GAP` + `Dense(128, 10)`           | None (`96×96` Resize)      | Feature Extraction      |   `84.74%`    |  `2,423,242` (`165,258` trainable)  | [`mobilenetv2_feature_extraction.h5`](models/mobilenetv2_feature_extraction.h5) |
+|  6  | **MobileNetV2 Fine-Tuned (Task A6.4)**         | `MobileNetV2` (Top-30 Unfrozen) + `GAP` + `Dense(128, 10)`  | None (`96×96` Resize)      | Fine-Tuning (`lr=1e-5`) | **`85.59%`**  | `2,423,242` (`1,691,658` trainable) | [`mobilenetv2_finetuned.h5`](models/mobilenetv2_finetuned.h5)                   |
 
 ---
 
@@ -238,4 +238,4 @@ jupyter nbconvert --to html DL_PR4A.ipynb
 - [x] **Project Choice Declared:** Project A (`CNN from Scratch — CIFAR-10`) declared and justified at the top of `README.md`.
 - [x] **Tasks A1–A6 Completed:** All EDA, manual convolution, `VALID`/`SAME` padding, stride comparison, 16 feature maps, `MaxPool` vs. `AvgPool`, `Flatten`, LeNet-5 (with manual param verification), Custom VGG-style CNN (`< 2M` params), Backprop theory, `EarlyStopping` + `ReduceLROnPlateau` annotated curves, `10×10` confusion matrix, 10 misclassified samples, `ImageDataGenerator` + Keras aug layers, `MobileNetV2` Feature Extraction + Fine-Tuning (`lr=1e-5`) concatenated curves, 6-model comparison table (`highlight_max`), and Functional API Residual Block executed cleanly (`0` errors).
 - [x] **Exported Artifacts:** `DL_PR4A.ipynb`, `DL_PR4A.html`, `14` figures in `plots/`, `6` trained `.h5` models in `models/`, and `requirements.txt`.
-- [ ] **Video & Push:** Record `DL_PR4A_Prath_Udhnawala_11120.mp4` (replacing the placeholder file), verify playback under `## 🎥 Video`, commit, and push to GitHub.
+- [x] **Video & Push:** Record `DL_PR4A_Prath_Udhnawala_11120.mp4` (replacing the placeholder file), verify playback under `## 🎥 Video`, commit, and push to GitHub.
