@@ -1,0 +1,10 @@
+# Assessment / reference file
+PR. 4.docx
+
+# Python & Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+dl_env/
+.venv/
+venv/
